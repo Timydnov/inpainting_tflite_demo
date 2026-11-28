@@ -22,8 +22,10 @@ jobs:
       run: |
         sed -i 's/jcenter()/mavenCentral()/g' build.gradle app/build.gradle dependencies.gradle || true
         sed -i 's/0.0.0-nightly/2.4.0/g' app/build.gradle dependencies.gradle || true
+        sed -i 's/tensorflow-lite-support:2.4.0/tensorflow-lite-support:0.1.0/g' app/build.gradle dependencies.gradle || true
         sed -i '/anko-commons/d' app/build.gradle dependencies.gradle || true
         chmod +x gradlew
+
 
     - name: Build Debug APK
       run: ./gradlew assembleDebug
